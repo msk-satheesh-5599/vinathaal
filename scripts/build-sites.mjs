@@ -38,7 +38,8 @@ const json = value => new Response(JSON.stringify(value), { headers: { 'content-
 function asset(key) {
   const file = files[key] || files[key + '/'] || files['/index.csr.html'];
   const bytes = Uint8Array.from(atob(file.data), c => c.charCodeAt(0));
-  return new Response(bytes, { headers: { 'content-type': file.type, 'content-encoding': 'gzip', 'cache-control': key.match(/-[A-Z0-9]{8}\\.(js|css)$/) ? 'public, max-age=31536000, immutable' : 'public, max-age=300' } });
+  const body = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(body, { headers: { 'content-type': file.type, 'cache-control': key.match(/-[A-Z0-9]{8}\\.(js|css)$/) ? 'public, max-age=31536000, immutable' : 'public, max-age=300' } });
 }
 export default {
   async fetch(request) {

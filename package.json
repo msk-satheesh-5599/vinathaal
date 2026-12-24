@@ -1,5 +1,5 @@
 {
-  "name": "papersangam",
+  "name": "vinathaal",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -8,7 +8,7 @@
     "build:netlify": "ng build --configuration=production,netlify",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:papersangam": "node dist/papersangam/server/server.mjs"
+    "serve:ssr:vinathaal": "node dist/vinathaal/server/server.mjs"
   },
   "prettier": {
     "overrides": [

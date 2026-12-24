@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "papersangam": {
+    "vinathaal": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -94,10 +94,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "papersangam:build:production"
+              "buildTarget": "vinathaal:build:production"
             },
             "development": {
-              "buildTarget": "papersangam:build:development"
+              "buildTarget": "vinathaal:build:development"
             }
           },
           "defaultConfiguration": "development"

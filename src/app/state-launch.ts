@@ -9,7 +9,7 @@ import { PAPERS } from './papers';
   imports: [FormsModule, RouterLink],
   template: `
     <div class="launch-shell">
-      <header class="launch-header"><a routerLink="/" class="logo"><span>P<span>·</span></span>papersangam</a><a routerLink="/states/tamil-nadu" class="header-link">Tamil Nadu papers <span aria-hidden="true">↗</span></a></header>
+      <header class="launch-header"><a routerLink="/" class="logo"><span>P<span>·</span></span>vinathaal</a><a routerLink="/states/tamil-nadu" class="header-link">Tamil Nadu papers <span aria-hidden="true">↗</span></a></header>
       <main>
         <section class="launch-hero">
           <div class="launch-copy"><div class="kicker"><span></span> QUESTION PAPERS, BY STATE</div><h1>Choose your state.<br><em>Find your paper.</em></h1><p>Start with the board and syllabus you study. Each state library shows its own exam years, subjects, languages, textbooks, and source links.</p><div class="proof"><div><strong>{{ paperCount }}</strong><span>Tamil Nadu paper links</span></div><div><strong>2012–2026</strong><span>SSLC years</span></div><div><strong>2013–2026</strong><span>HSC years</span></div></div></div>
@@ -17,7 +17,7 @@ import { PAPERS } from './papers';
         </section>
         <section class="state-overview" aria-labelledby="available-title"><div><span class="section-label">AVAILABLE NOW</span><h2 id="available-title">Tamil Nadu</h2><p>Browse SSLC and HSC question papers by examination year, month, subject, and language. Open PDFs and follow textbook chapter references where available.</p><a routerLink="/states/tamil-nadu">Explore Tamil Nadu <span aria-hidden="true">↗</span></a></div><div class="overview-grid"><div><strong>SSLC</strong><span>Class 10</span></div><div><strong>HSC</strong><span>Class 12</span></div><div><strong>Tamil + English</strong><span>Source language labels</span></div><div><strong>Textbooks</strong><span>Class 10 and 12</span></div></div></section>
         <section class="future"><span class="section-label">EXPANDING CAREFULLY</span><h2>More states are on the way.</h2><p>Exam boards, language mediums, and textbook editions differ across India. We’ll open each state after its paper sources and labels are checked.</p></section>
-      </main><footer><span>papersangam</span><p>Independent study resource. Not affiliated with any examination board.</p></footer>
+      </main><footer><span>vinathaal</span><p>Independent study resource. Not affiliated with any examination board.</p></footer>
     </div>
   `,
   styles: [`
@@ -28,7 +28,7 @@ export class StateLaunch {
   readonly paperCount = PAPERS.length;
   readonly state = signal('tamil-nadu');
   constructor(private router: Router, title: Title, meta: Meta) {
-    title.setTitle('Choose Your State | PaperSangam Question Papers');
+    title.setTitle('Choose Your State | Vinathaal Question Papers');
     meta.updateTag({ name: 'description', content: 'Choose your state to browse verified SSLC and HSC question papers by year, subject, and language. Tamil Nadu papers are available now.' });
   }
   openState() { if (this.state() === 'tamil-nadu') this.router.navigateByUrl('/states/tamil-nadu'); }

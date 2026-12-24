@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib';
 import ts from 'typescript';
 
 const root = process.cwd();
-const browser = join(root, 'dist', 'papersangam', 'browser');
+const browser = join(root, 'dist', 'vinathaal', 'browser');
 const files = {};
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8' };
 

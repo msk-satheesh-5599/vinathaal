@@ -9,7 +9,7 @@ import { BOOKS } from './books';
   imports: [RouterLink],
   template: `
     <div class="viewer-shell">
-      <header><a routerLink="/" class="viewer-brand">P· <span>papersangam</span></a><a routerLink="/states/tamil-nadu" fragment="explore">← Paper library</a><a routerLink="/states/tamil-nadu" fragment="books">Textbooks</a></header>
+      <header><a routerLink="/" class="viewer-brand">V· <span>vinathaal</span></a><a routerLink="/states/tamil-nadu" fragment="explore">← Paper library</a><a routerLink="/states/tamil-nadu" fragment="books">Textbooks</a></header>
       @if (entry(); as doc) {
         <main>
           <div class="viewer-heading"><div><span class="eyebrow">TAMIL NADU · {{ kind() === 'book' ? 'TEXTBOOK' : 'QUESTION PAPER' }}</span><h1>{{ titleText() }}</h1><p>{{ description() }}</p></div></div>
@@ -72,7 +72,7 @@ export class DocumentViewer {
     route.paramMap.subscribe(params => {
       this.kind.set(params.get('type') === 'book' ? 'book' : 'paper');
       this.id.set(params.get('id') || '');
-      title.setTitle(`${this.titleText()} | PaperSangam`);
+      title.setTitle(`${this.titleText()} | Vinathaal`);
       meta.updateTag({ name: 'description', content: `View and download ${this.titleText()} with its original source.` });
     });
     route.queryParamMap.subscribe(params => this.page.set(Number(params.get('page') || 0)));

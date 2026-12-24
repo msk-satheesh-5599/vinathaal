@@ -1,4 +1,4 @@
-# PaperSangam
+# Vinathaal
 
 Tamil Nadu SSLC and HSC question paper directory built with Angular 20 SSR and a Node/Express server.
 
@@ -7,7 +7,7 @@ Tamil Nadu SSLC and HSC question paper directory built with Angular 20 SSR and a
 ```bash
 npm install
 npm run build
-npm run serve:ssr:papersangam
+npm run serve:ssr:vinathaal
 ```
 
 Open http://localhost:4000. The Node server exposes `/api/papers`, `/api/books`, `/api/pdf/:type/:id`, `/api/health`, `/robots.txt`, and `/sitemap.xml`. For deployment, set `NG_ALLOWED_HOSTS` to the public hostname (comma separated if needed) and set `PORT`.
@@ -16,17 +16,17 @@ The root page asks students to select a state. Tamil Nadu is available at `/stat
 
 ## Netlify with Git continuous deployment
 
-The live site is [papersangam.netlify.app](https://papersangam.netlify.app), deployed from the [PaperSangam GitHub repository](https://github.com/msk-satheesh-5599/papersangam). The Netlify build is configured in `netlify.toml`: Node 22 from `.nvmrc`, `npm run build:netlify`, publish directory `dist/papersangam/browser`, and a Netlify Function in `netlify/functions/api.mts` for the PDF proxy and catalog endpoints. Angular pre-renders the launch page, Tamil Nadu library, worked answers, and each document viewer. The fallback serves `index.csr.html` for client-routed paths.
+The live site is [vinathaal.netlify.app](https://vinathaal.netlify.app), deployed from the [Vinathaal GitHub repository](https://github.com/msk-satheesh-5599/vinathaal). The Netlify build is configured in `netlify.toml`: Node 22 from `.nvmrc`, `npm run build:netlify`, publish directory `dist/vinathaal/browser`, and a Netlify Function in `netlify/functions/api.mts` for the PDF proxy and catalog endpoints. Angular pre-renders the launch page, Tamil Nadu library, worked answers, and each document viewer. The fallback serves `index.csr.html` for client-routed paths.
 
 1. Push changes to the `main` branch of the linked GitHub repository. Netlify builds and publishes them automatically. Keep `node_modules`, `dist`, and `tmp` ignored.
-2. Check the [Netlify project dashboard](https://app.netlify.com/projects/papersangam) after a push. Pull requests can use Deploy Previews for review.
+2. Check the [Netlify project dashboard](https://app.netlify.com/projects/vinathaal) after a push. Pull requests can use Deploy Previews for review.
 3. Test `/`, `/states/tamil-nadu`, a document viewer, and `/api/pdf/paper/HSC-2022-Physics` on the Netlify URL. PDF streaming uses a Function, so check its bandwidth and execution usage as traffic grows.
 4. Choose a short domain that you control, ideally an `.in` name for the India-focused site. Check name and trademark availability before purchase. Add the domain in Netlify **Domain management → Production domains**. Use Netlify DNS or follow its exact external DNS instructions for your registrar. Keep existing mail records if the domain already receives email. Wait for Netlify's HTTPS certificate to finish provisioning, then set the preferred `www` or apex address.
 5. After the custom domain works, submit its `/sitemap.xml` to Google Search Console. Keep the ChatGPT Sites URL as a preview or redirect it separately when you choose a primary domain; do not assume a DNS change will move that existing deployment.
 
 ## Hosted build
 
-The Sites deployment uses pre-rendered Angular pages and a Cloudflare Worker that serves them with the same catalog and PDF endpoints. Build it with `npm run build` followed by `node scripts/build-sites.mjs`; the deployable Worker is `dist/server/index.js`. This build embeds the compressed static pages and assets so the hosted PDF viewer can proxy source files, including range requests. The local Node/Express server remains available with `npm run serve:ssr:papersangam`.
+The Sites deployment uses pre-rendered Angular pages and a Cloudflare Worker that serves them with the same catalog and PDF endpoints. Build it with `npm run build` followed by `node scripts/build-sites.mjs`; the deployable Worker is `dist/server/index.js`. This build embeds the compressed static pages and assets so the hosted PDF viewer can proxy source files, including range requests. The local Node/Express server remains available with `npm run serve:ssr:vinathaal`.
 
 ## What is published
 
@@ -39,7 +39,7 @@ The Sites deployment uses pre-rendered Angular pages and a Cloudflare Worker tha
 - The Maths solutions link to the verified chapter start pages of the Class 10 Tamil and English textbooks. These are topic references, not claims that the textbook contains each exam answer. The paper is bilingual, while the independent worked explanations are currently in English.
 - Older papers are marked **Answers pending**. The new worked solutions are clearly labelled as independent and awaiting teacher review.
 
-The PDFs remain on their source sites; this project does not store copies. The catalog lives in `src/app/papers.ts`; textbook links live in `src/app/books.ts`; the 2026 Maths solutions live in `src/app/maths2026.data.ts`. Check every new URL and its year, subject, language, and exam session before adding it. External sources may contain answer keys supplied by their publishers; PaperSangam does not mark them as reviewed.
+The PDFs remain on their source sites; this project does not store copies. The catalog lives in `src/app/papers.ts`; textbook links live in `src/app/books.ts`; the 2026 Maths solutions live in `src/app/maths2026.data.ts`. Check every new URL and its year, subject, language, and exam session before adding it. External sources may contain answer keys supplied by their publishers; Vinathaal does not mark them as reviewed.
 
 ## Answer publishing standard
 

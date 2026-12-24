@@ -9,7 +9,7 @@ import { Meta, Title } from '@angular/platform-browser';
 @Component({ selector: 'app-home', imports: [CommonModule, FormsModule, RouterLink], templateUrl: './app.html', styleUrl: './app.scss' })
 export class Home {
   constructor(title: Title, meta: Meta) {
-    title.setTitle('Tamil Nadu SSLC & HSC Previous Year Question Papers | PaperSangam');
+    title.setTitle('Tamil Nadu SSLC & HSC Previous Year Question Papers | Vinathaal');
     meta.updateTag({ name: 'description', content: 'Browse Tamil Nadu SSLC papers from 2012 to 2026 and HSC papers from 2013 to 2026, with clear source labels and independent worked answers for 2026 SSLC Maths.' });
   }
   readonly papers = PAPERS;

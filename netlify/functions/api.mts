@@ -7,7 +7,18 @@ const json = (value: unknown) => new Response(JSON.stringify(value), {
 
 export default async (request: Request) => {
   const url = new URL(request.url);
-  const operation = url.searchParams.get('operation');
+  // Netlify serves rewritten functions with the original request URL. Query
+  // parameters added in a redirect target are not available to the function.
+  const path = url.pathname;
+  const pdfMatch = /^\/api\/pdf\/(paper|book)\/([^/]+)$/.exec(path);
+  const operation = url.searchParams.get('operation') ??
+    (pdfMatch ? 'pdf' : ({
+      '/api/health': 'health',
+      '/api/papers': 'papers',
+      '/api/books': 'books',
+      '/robots.txt': 'robots',
+      '/sitemap.xml': 'sitemap'
+    } as Record<string, string>)[path]);
   if (operation === 'health') return json({ status: 'ok' });
   if (operation === 'books') return json({ books: BOOKS });
   if (operation === 'papers') {
@@ -27,8 +38,8 @@ export default async (request: Request) => {
     return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(path => `<url><loc>${url.origin}${path}</loc></url>`).join('')}</urlset>`, { headers: { 'content-type': 'application/xml; charset=utf-8' } });
   }
   if (operation !== 'pdf') return json({ error: 'Endpoint not found' });
-  const type = url.searchParams.get('type');
-  const id = url.searchParams.get('id');
+  const type = url.searchParams.get('type') ?? pdfMatch?.[1];
+  const id = url.searchParams.get('id') ?? (pdfMatch ? decodeURIComponent(pdfMatch[2]) : null);
   const doc = type === 'paper' ? PAPERS.find(p => p.id === id && p.kind !== 'collection')
     : type === 'book' ? BOOKS.find(b => b.id === id) : undefined;
   if (!doc) return new Response(JSON.stringify({ error: 'PDF not found' }), { status: 404, headers: { 'content-type': 'application/json' } });

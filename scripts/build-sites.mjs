@@ -15,7 +15,8 @@ async function walk(dir) {
     const key = '/' + relative(browser, path).replaceAll('\\', '/');
     const data = await readFile(path);
     files[key] = { type: mime[extname(path)] || 'application/octet-stream', data: gzipSync(data, { level: 9 }).toString('base64') };
-    if (key.endsWith('/index.html')) files[key.slice(0, -11)] = files[key];
+    if (key === '/index.html') files['/'] = files[key];
+    else if (key.endsWith('/index.html')) files[key.slice(0, -11)] = files[key];
   }
 }
 

@@ -1,0 +1,52 @@
+[build]
+  command = "npm run build:netlify"
+  publish = "dist/examwise/browser"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/pdf/:type/:id"
+  to = "/.netlify/functions/api?operation=pdf&type=:type&id=:id"
+  status = 200
+
+[[redirects]]
+  from = "/api/papers"
+  to = "/.netlify/functions/api?operation=papers"
+  status = 200
+
+[[redirects]]
+  from = "/api/books"
+  to = "/.netlify/functions/api?operation=books"
+  status = 200
+
+[[redirects]]
+  from = "/api/health"
+  to = "/.netlify/functions/api?operation=health"
+  status = 200
+
+[[redirects]]
+  from = "/robots.txt"
+  to = "/.netlify/functions/api?operation=robots"
+  status = 200
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/.netlify/functions/api?operation=sitemap"
+  status = 200
+
+[[redirects]]
+  from = "/view/*"
+  to = "/states/tamil-nadu/view/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/papers/sslc/2026/mathematics"
+  to = "/states/tamil-nadu/papers/sslc/2026/mathematics"
+  status = 301
+
+[[redirects]]
+  from = "/*"
+  to = "/index.csr.html"
+  status = 200

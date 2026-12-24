@@ -65,9 +65,9 @@ app.get('/robots.txt', (req, res) => {
 });
 app.get('/sitemap.xml', (req, res) => {
   const origin = `${req.protocol}://${req.get('host')}`;
-  const urls = ['/', '/papers/sslc/2026/mathematics',
-    ...PAPERS.map(p => `/view/paper/${encodeURIComponent(p.id)}`),
-    ...BOOKS.map(b => `/view/book/${encodeURIComponent(b.id)}`)];
+  const urls = ['/', '/states/tamil-nadu', '/states/tamil-nadu/papers/sslc/2026/mathematics',
+    ...PAPERS.map(p => `/states/tamil-nadu/view/paper/${encodeURIComponent(p.id)}`),
+    ...BOOKS.map(b => `/states/tamil-nadu/view/book/${encodeURIComponent(b.id)}`)];
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(path => `<url><loc>${origin}${path}</loc></url>`).join('')}</urlset>`);
 });
 

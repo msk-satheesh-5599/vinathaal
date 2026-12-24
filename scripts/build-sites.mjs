@@ -70,10 +70,11 @@ export default {
     }
     if (path === '/robots.txt') return new Response('User-agent: *\\nAllow: /\\nSitemap: ' + url.origin + '/sitemap.xml\\n', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
     if (path === '/sitemap.xml') {
-      const paths = ['/', '/papers/sslc/2026/mathematics', ...papers.map(p => '/view/paper/' + encodeURIComponent(p.id)), ...books.map(b => '/view/book/' + encodeURIComponent(b.id))];
+      const paths = ['/', '/states/tamil-nadu', '/states/tamil-nadu/papers/sslc/2026/mathematics', ...papers.map(p => '/states/tamil-nadu/view/paper/' + encodeURIComponent(p.id)), ...books.map(b => '/states/tamil-nadu/view/book/' + encodeURIComponent(b.id))];
       return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + paths.map(p => '<url><loc>' + url.origin + p + '</loc></url>').join('') + '</urlset>', { headers: { 'content-type': 'application/xml; charset=utf-8' } });
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
+    if (path.startsWith('/view/') || path.startsWith('/papers/sslc/2026/mathematics')) return Response.redirect(url.origin + '/states/tamil-nadu' + path, 301);
     if (!files[path] && !files[path + '/'] && path.includes('.')) return new Response('Not found', { status: 404 });
     return asset(path);
   }

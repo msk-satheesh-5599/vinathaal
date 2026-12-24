@@ -79,6 +79,9 @@
               ],
               "outputHashing": "all"
             },
+            "netlify": {
+              "outputMode": "static"
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,

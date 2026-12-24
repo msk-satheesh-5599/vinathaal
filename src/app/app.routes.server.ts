@@ -4,9 +4,10 @@ import { BOOKS } from './books';
 
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
-  { path: 'papers/sslc/2026/mathematics', renderMode: RenderMode.Prerender },
+  { path: 'states/tamil-nadu', renderMode: RenderMode.Prerender },
+  { path: 'states/tamil-nadu/papers/sslc/2026/mathematics', renderMode: RenderMode.Prerender },
   {
-    path: 'view/:type/:id',
+    path: 'states/tamil-nadu/view/:type/:id',
     renderMode: RenderMode.Prerender,
     fallback: PrerenderFallback.Client,
     getPrerenderParams: async () => [

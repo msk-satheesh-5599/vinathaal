@@ -60,7 +60,7 @@ export class Maths2026 implements OnDestroy {
   });
 
   constructor(title: Title, meta: Meta) {
-    title.setTitle('2026 Tamil Nadu SSLC Maths Paper & Worked Answers | Examwise');
+    title.setTitle('2026 Tamil Nadu SSLC Maths Paper & Worked Answers | PaperSangam');
     meta.updateTag({ name: 'description', content: 'Practice the official Tamil Nadu SSLC 2026 Mathematics paper (code 9212) with 44 independent worked solutions, source pages, and a timed practice mode.' });
   }
 

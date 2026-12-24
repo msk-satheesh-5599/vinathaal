@@ -1,4 +1,4 @@
-# Examwise
+# PaperSangam
 
 Tamil Nadu SSLC and HSC question paper directory built with Angular 20 SSR and a Node/Express server.
 
@@ -7,7 +7,7 @@ Tamil Nadu SSLC and HSC question paper directory built with Angular 20 SSR and a
 ```bash
 npm install
 npm run build
-npm run serve:ssr:examwise
+npm run serve:ssr:papersangam
 ```
 
 Open http://localhost:4000. The Node server exposes `/api/papers`, `/api/books`, `/api/pdf/:type/:id`, `/api/health`, `/robots.txt`, and `/sitemap.xml`. For deployment, set `NG_ALLOWED_HOSTS` to the public hostname (comma separated if needed) and set `PORT`.
@@ -16,7 +16,7 @@ The root page asks students to select a state. Tamil Nadu is available at `/stat
 
 ## Netlify with Git continuous deployment
 
-The Netlify build is configured in `netlify.toml`: Node 22 from `.nvmrc`, `npm run build:netlify`, publish directory `dist/examwise/browser`, and a Netlify Function in `netlify/functions/api.mts` for the PDF proxy and catalog endpoints. Angular pre-renders the launch page, Tamil Nadu library, worked answers, and each document viewer. The fallback serves `index.csr.html` for client-routed paths.
+The Netlify build is configured in `netlify.toml`: Node 22 from `.nvmrc`, `npm run build:netlify`, publish directory `dist/papersangam/browser`, and a Netlify Function in `netlify/functions/api.mts` for the PDF proxy and catalog endpoints. Angular pre-renders the launch page, Tamil Nadu library, worked answers, and each document viewer. The fallback serves `index.csr.html` for client-routed paths.
 
 1. Create a repository in your GitHub, GitLab, or Bitbucket account and push this project to its `main` branch. The current Git remote is the ChatGPT Sites source repository; add a **separate** remote for your Git provider rather than replacing it. Keep `node_modules`, `dist`, and `tmp` ignored.
 2. In Netlify, create a project from that repository. Use the repository root. Netlify reads `netlify.toml`; confirm the build command and publish directory shown above. A push to `main` then triggers a production deploy. Pull requests can use Deploy Previews for review.
@@ -26,7 +26,7 @@ The Netlify build is configured in `netlify.toml`: Node 22 from `.nvmrc`, `npm r
 
 ## Hosted build
 
-The Sites deployment uses pre-rendered Angular pages and a Cloudflare Worker that serves them with the same catalog and PDF endpoints. Build it with `npm run build` followed by `node scripts/build-sites.mjs`; the deployable Worker is `dist/server/index.js`. This build embeds the compressed static pages and assets so the hosted PDF viewer can proxy source files, including range requests. The local Node/Express server remains available with `npm run serve:ssr:examwise`.
+The Sites deployment uses pre-rendered Angular pages and a Cloudflare Worker that serves them with the same catalog and PDF endpoints. Build it with `npm run build` followed by `node scripts/build-sites.mjs`; the deployable Worker is `dist/server/index.js`. This build embeds the compressed static pages and assets so the hosted PDF viewer can proxy source files, including range requests. The local Node/Express server remains available with `npm run serve:ssr:papersangam`.
 
 ## What is published
 
@@ -39,7 +39,7 @@ The Sites deployment uses pre-rendered Angular pages and a Cloudflare Worker tha
 - The Maths solutions link to the verified chapter start pages of the Class 10 Tamil and English textbooks. These are topic references, not claims that the textbook contains each exam answer. The paper is bilingual, while the independent worked explanations are currently in English.
 - Older papers are marked **Answers pending**. The new worked solutions are clearly labelled as independent and awaiting teacher review.
 
-The PDFs remain on their source sites; this project does not store copies. The catalog lives in `src/app/papers.ts`; textbook links live in `src/app/books.ts`; the 2026 Maths solutions live in `src/app/maths2026.data.ts`. Check every new URL and its year, subject, language, and exam session before adding it. External sources may contain answer keys supplied by their publishers; Examwise does not mark them as reviewed.
+The PDFs remain on their source sites; this project does not store copies. The catalog lives in `src/app/papers.ts`; textbook links live in `src/app/books.ts`; the 2026 Maths solutions live in `src/app/maths2026.data.ts`. Check every new URL and its year, subject, language, and exam session before adding it. External sources may contain answer keys supplied by their publishers; PaperSangam does not mark them as reviewed.
 
 ## Answer publishing standard
 

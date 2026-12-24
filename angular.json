@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "examwise": {
+    "papersangam": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -94,10 +94,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "examwise:build:production"
+              "buildTarget": "papersangam:build:production"
             },
             "development": {
-              "buildTarget": "examwise:build:development"
+              "buildTarget": "papersangam:build:development"
             }
           },
           "defaultConfiguration": "development"

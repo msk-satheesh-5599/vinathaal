@@ -2,7 +2,7 @@
 
 [build]
   command = "npm run build:netlify"
-  publish = "dist/examwise/browser"
+  publish = "dist/papersangam/browser"
 
 [functions]
   directory = "netlify/functions"
